@@ -146,6 +146,49 @@ export interface TranslationDict {
   notifEmpty: string;
   notifViewOrder: string;
   notifMarkedAllToast: string;
+  // Change Password
+  cpPageTitle: string;
+  cpSubtitle: string;
+  cpCurrentLabel: string;
+  cpNewLabel: string;
+  cpConfirmLabel: string;
+  cpHintLength: string;
+  cpHintUpper: string;
+  cpHintNumber: string;
+  cpSaveBtn: string;
+  cpCancelBtn: string;
+  cpErrRequired: string;
+  cpErrTooShort: string;
+  cpErrSameAsOld: string;
+  cpErrMismatch: string;
+  cpSuccessTitle: string;
+  cpSuccessToast: string;
+  // Address List & Add New Address
+  addrPageTitle: string;
+  addrAddNewBtn: string;
+  addrPrimaryBadge: string;
+  addrSetPrimaryBtn: string;
+  addrEditBtn: string;
+  addrDeleteBtn: string;
+  addrDeleteConfirm: string;
+  addrModalAddTitle: string;
+  addrModalEditTitle: string;
+  addrLabelField: string;
+  addrLabelPlaceholder: string;
+  addrAreaField: string;
+  addrStreetField: string;
+  addrStreetPlaceholder: string;
+  addrPhoneField: string;
+  addrPhonePlaceholder: string;
+  addrNoteField: string;
+  addrNotePlaceholder: string;
+  addrSetPrimaryCheck: string;
+  addrSaveBtn: string;
+  addrErrRequired: string;
+  addrAddedToast: string;
+  addrUpdatedToast: string;
+  addrDeletedToast: string;
+  addrPrimaryToast: string;
 }
 
 export const translations: Record<LangCode, TranslationDict> = {
@@ -296,6 +339,47 @@ export const translations: Record<LangCode, TranslationDict> = {
     notifEmpty: 'Tidak ada notifikasi pada kategori ini.',
     notifViewOrder: 'Lihat Pesanan',
     notifMarkedAllToast: 'Semua notifikasi ditandai sudah dibaca.',
+    cpPageTitle: 'UBAH KATA SANDI',
+    cpSubtitle: 'Perbarui kata sandi Anda secara berkala untuk menjaga keamanan akun.',
+    cpCurrentLabel: 'Kata Sandi Saat Ini',
+    cpNewLabel: 'Kata Sandi Baru',
+    cpConfirmLabel: 'Konfirmasi Kata Sandi Baru',
+    cpHintLength: 'Minimal 8 karakter',
+    cpHintUpper: 'Mengandung huruf besar & kecil',
+    cpHintNumber: 'Mengandung angka',
+    cpSaveBtn: 'Simpan Kata Sandi',
+    cpCancelBtn: 'Batal',
+    cpErrRequired: 'Semua kolom kata sandi wajib diisi.',
+    cpErrTooShort: 'Kata sandi baru minimal terdiri dari 8 karakter.',
+    cpErrSameAsOld: 'Kata sandi baru tidak boleh sama dengan kata sandi saat ini.',
+    cpErrMismatch: 'Konfirmasi kata sandi baru tidak cocok.',
+    cpSuccessTitle: 'Kata sandi Anda berhasil diperbarui.',
+    cpSuccessToast: 'Kata sandi berhasil diperbarui.',
+    addrPageTitle: 'DAFTAR ALAMAT',
+    addrAddNewBtn: 'Tambah Alamat Baru',
+    addrPrimaryBadge: 'Alamat Utama',
+    addrSetPrimaryBtn: 'Jadikan Utama',
+    addrEditBtn: 'Ubah',
+    addrDeleteBtn: 'Hapus',
+    addrDeleteConfirm: 'Apakah Anda yakin ingin menghapus alamat ini?',
+    addrModalAddTitle: 'Tambah Alamat Baru',
+    addrModalEditTitle: 'Ubah Alamat',
+    addrLabelField: 'Label Alamat',
+    addrLabelPlaceholder: 'Contoh: Gereja, Rumah, Sekretariat',
+    addrAreaField: 'Area Pengiriman',
+    addrStreetField: 'Alamat Lengkap',
+    addrStreetPlaceholder: 'Nama jalan, blok/nomor, kecamatan, kota, provinsi',
+    addrPhoneField: 'Nomor Telepon / CP',
+    addrPhonePlaceholder: 'Contoh: 0812 3456 7890',
+    addrNoteField: 'Info Tambahan (Opsional)',
+    addrNotePlaceholder: 'Contoh: Pagar kuning, konfirmasi dengan sekuriti',
+    addrSetPrimaryCheck: 'Jadikan sebagai alamat utama pengiriman',
+    addrSaveBtn: 'Simpan Alamat',
+    addrErrRequired: 'Label alamat, alamat lengkap, dan nomor telepon wajib diisi.',
+    addrAddedToast: 'Alamat baru berhasil ditambahkan.',
+    addrUpdatedToast: 'Alamat berhasil diperbarui.',
+    addrDeletedToast: 'Alamat berhasil dihapus.',
+    addrPrimaryToast: 'Alamat utama pengiriman diperbarui.',
   },
   en: {
     langDisplay: 'ENGLISH',
@@ -445,6 +529,47 @@ export const translations: Record<LangCode, TranslationDict> = {
     notifEmpty: 'No notifications in this category.',
     notifViewOrder: 'View Order',
     notifMarkedAllToast: 'All notifications marked as read.',
+    cpPageTitle: 'CHANGE PASSWORD',
+    cpSubtitle: 'Update your password regularly to keep your account secure.',
+    cpCurrentLabel: 'Current Password',
+    cpNewLabel: 'New Password',
+    cpConfirmLabel: 'Confirm New Password',
+    cpHintLength: 'At least 8 characters',
+    cpHintUpper: 'Contains uppercase & lowercase letters',
+    cpHintNumber: 'Contains a number',
+    cpSaveBtn: 'Save Password',
+    cpCancelBtn: 'Cancel',
+    cpErrRequired: 'All password fields are required.',
+    cpErrTooShort: 'New password must be at least 8 characters long.',
+    cpErrSameAsOld: 'New password must be different from your current password.',
+    cpErrMismatch: 'Password confirmation does not match.',
+    cpSuccessTitle: 'Your password has been updated successfully.',
+    cpSuccessToast: 'Password updated successfully.',
+    addrPageTitle: 'ADDRESS LIST',
+    addrAddNewBtn: 'Add New Address',
+    addrPrimaryBadge: 'Primary',
+    addrSetPrimaryBtn: 'Set as Primary',
+    addrEditBtn: 'Edit',
+    addrDeleteBtn: 'Delete',
+    addrDeleteConfirm: 'Are you sure you want to delete this address?',
+    addrModalAddTitle: 'Add New Address',
+    addrModalEditTitle: 'Edit Address',
+    addrLabelField: 'Address Label',
+    addrLabelPlaceholder: 'e.g., Church, Home, Office',
+    addrAreaField: 'Delivery Area',
+    addrStreetField: 'Full Address',
+    addrStreetPlaceholder: 'Street name, block/number, district, city, province',
+    addrPhoneField: 'Phone Number / Contact',
+    addrPhonePlaceholder: 'e.g., 0812 3456 7890',
+    addrNoteField: 'Additional Info (Optional)',
+    addrNotePlaceholder: 'e.g., Yellow gate, please confirm with security',
+    addrSetPrimaryCheck: 'Set as primary shipping address',
+    addrSaveBtn: 'Save Address',
+    addrErrRequired: 'Address label, full address, and phone number are required.',
+    addrAddedToast: 'New address added successfully.',
+    addrUpdatedToast: 'Address updated successfully.',
+    addrDeletedToast: 'Address deleted successfully.',
+    addrPrimaryToast: 'Primary shipping address updated.',
   },
 };
 

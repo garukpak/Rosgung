@@ -457,7 +457,7 @@ export function Header() {
                 <span>{t.userOrderHistory}</span>
               </Link>
               <Link
-                href="#change-password"
+                href="/change-password"
                 className="dropdown-item"
                 role="menuitem"
                 onClick={() => setOpenMenu(null)}
@@ -479,7 +479,7 @@ export function Header() {
                 <span>{t.userChangePassword}</span>
               </Link>
               <Link
-                href="#address-list"
+                href="/address-list"
                 className="dropdown-item"
                 role="menuitem"
                 onClick={() => setOpenMenu(null)}

@@ -31,6 +31,7 @@ const LANG_KEY = 'rosgung_lang';
 const CART_ITEMS_KEY = 'rosgung_cart_items';
 const CART_PROTECTION_KEY = 'rosgung_cart_protection';
 const SHIPPING_ID_KEY = 'rosgung_shipping_id';
+const ADDRESSES_KEY = 'rosgung_addresses';
 const ADDRESS_ID_KEY = 'rosgung_address_id';
 const PAYMENT_ID_KEY = 'rosgung_payment_id';
 const LAST_ORDER_KEY = 'rosgung_last_order';
@@ -67,8 +68,12 @@ interface StoreContextValue {
   // Shipping & Checkout state
   deliveryArea: DeliveryArea;
   setDeliveryArea: (area: DeliveryArea) => void;
+  addresses: ShippingAddress[];
   selectedAddress: ShippingAddress;
   setSelectedAddressId: (id: string) => void;
+  addAddress: (input: Omit<ShippingAddress, 'id'>, setAsPrimary?: boolean) => ShippingAddress;
+  updateAddress: (id: string, input: Omit<ShippingAddress, 'id'>, setAsPrimary?: boolean) => void;
+  deleteAddress: (id: string) => void;
   selectedShipping: ShippingOption;
   setSelectedShippingId: (id: string) => void;
   selectedPayment: PaymentMethod;
@@ -110,6 +115,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [extraProtection, setExtraProtectionState] = useState(true);
 
   const [deliveryArea, setDeliveryAreaState] = useState<DeliveryArea>('dki');
+  const [addresses, setAddressesState] = useState<ShippingAddress[]>(DEFAULT_ADDRESSES);
   const [selectedAddressId, setSelectedAddressIdState] = useState<string>(DEFAULT_ADDRESSES[0].id);
   const [selectedShippingId, setSelectedShippingIdState] = useState<string>('jnt');
   const [selectedPaymentId, setSelectedPaymentIdState] = useState<string>(PAYMENT_METHODS[0].id);
@@ -152,8 +158,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setSelectedShippingIdState(savedShipping);
       }
 
+      const rawAddresses = localStorage.getItem(ADDRESSES_KEY);
+      let loadedAddresses = DEFAULT_ADDRESSES;
+      if (rawAddresses) {
+        const parsedAddresses = JSON.parse(rawAddresses);
+        if (Array.isArray(parsedAddresses) && parsedAddresses.length > 0) {
+          loadedAddresses = parsedAddresses;
+          setAddressesState(parsedAddresses);
+        }
+      }
+
       const savedAddress = localStorage.getItem(ADDRESS_ID_KEY);
-      if (savedAddress && DEFAULT_ADDRESSES.some((a) => a.id === savedAddress)) {
+      if (savedAddress && loadedAddresses.some((a) => a.id === savedAddress)) {
         setSelectedAddressIdState(savedAddress);
       }
 
@@ -306,18 +322,99 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const setSelectedAddressId = useCallback((id: string) => {
-    setSelectedAddressIdState(id);
-    const addr = DEFAULT_ADDRESSES.find((a) => a.id === id);
-    if (addr) {
-      setDeliveryArea(addr.area);
-    }
-    try {
-      localStorage.setItem(ADDRESS_ID_KEY, id);
-    } catch {
-      // Ignore
-    }
-  }, [setDeliveryArea]);
+  const setSelectedAddressId = useCallback(
+    (id: string) => {
+      setSelectedAddressIdState(id);
+      const addr = addresses.find((a) => a.id === id);
+      if (addr) {
+        setDeliveryArea(addr.area);
+      }
+      try {
+        localStorage.setItem(ADDRESS_ID_KEY, id);
+      } catch {
+        // Ignore
+      }
+    },
+    [addresses, setDeliveryArea]
+  );
+
+  const addAddress = useCallback(
+    (input: Omit<ShippingAddress, 'id'>, setAsPrimary = false): ShippingAddress => {
+      const created: ShippingAddress = {
+        ...input,
+        id: `addr-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      };
+      setAddressesState((prev) => {
+        const next = [created, ...prev];
+        try {
+          localStorage.setItem(ADDRESSES_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore
+        }
+        return next;
+      });
+      if (setAsPrimary) {
+        setSelectedAddressIdState(created.id);
+        setDeliveryArea(created.area);
+        try {
+          localStorage.setItem(ADDRESS_ID_KEY, created.id);
+        } catch {
+          // Ignore
+        }
+      }
+      return created;
+    },
+    [setDeliveryArea]
+  );
+
+  const updateAddress = useCallback(
+    (id: string, input: Omit<ShippingAddress, 'id'>, setAsPrimary = false) => {
+      setAddressesState((prev) => {
+        const next = prev.map((a) => (a.id === id ? { ...input, id } : a));
+        try {
+          localStorage.setItem(ADDRESSES_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore
+        }
+        return next;
+      });
+      if (setAsPrimary || id === selectedAddressId) {
+        setSelectedAddressIdState(id);
+        setDeliveryArea(input.area);
+        try {
+          localStorage.setItem(ADDRESS_ID_KEY, id);
+        } catch {
+          // Ignore
+        }
+      }
+    },
+    [selectedAddressId, setDeliveryArea]
+  );
+
+  const deleteAddress = useCallback(
+    (id: string) => {
+      setAddressesState((prev) => {
+        if (prev.length <= 1) return prev;
+        const next = prev.filter((a) => a.id !== id);
+        try {
+          localStorage.setItem(ADDRESSES_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore
+        }
+        if (id === selectedAddressId && next[0]) {
+          setSelectedAddressIdState(next[0].id);
+          setDeliveryArea(next[0].area);
+          try {
+            localStorage.setItem(ADDRESS_ID_KEY, next[0].id);
+          } catch {
+            // Ignore
+          }
+        }
+        return next;
+      });
+    },
+    [selectedAddressId, setDeliveryArea]
+  );
 
   const setSelectedShippingId = useCallback((id: string) => {
     setSelectedShippingIdState(id);
@@ -421,8 +518,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const selectedAddress = useMemo(
-    () => DEFAULT_ADDRESSES.find((a) => a.id === selectedAddressId) || DEFAULT_ADDRESSES[0],
-    [selectedAddressId]
+    () => addresses.find((a) => a.id === selectedAddressId) || addresses[0] || DEFAULT_ADDRESSES[0],
+    [addresses, selectedAddressId]
   );
 
   const selectedShipping = useMemo(
@@ -505,8 +602,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       clearCart,
       deliveryArea,
       setDeliveryArea,
+      addresses,
       selectedAddress,
       setSelectedAddressId,
+      addAddress,
+      updateAddress,
+      deleteAddress,
       selectedShipping,
       setSelectedShippingId,
       selectedPayment,
@@ -545,8 +646,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       clearCart,
       deliveryArea,
       setDeliveryArea,
+      addresses,
       selectedAddress,
       setSelectedAddressId,
+      addAddress,
+      updateAddress,
+      deleteAddress,
       selectedShipping,
       setSelectedShippingId,
       selectedPayment,

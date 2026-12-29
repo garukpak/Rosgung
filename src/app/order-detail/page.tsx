@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { formatRp, formatWeight, PROTECTION_FEE } from '@/data/products';
-import { DEFAULT_ADDRESSES, SHIPPING_OPTIONS } from '@/data/checkout';
+import { SHIPPING_OPTIONS } from '@/data/checkout';
 import { useStore } from '@/context/StoreContext';
 import { RevealSection } from '@/components/RevealSection';
 
@@ -15,6 +15,7 @@ export default function OrderDetailPage() {
     extraProtection,
     deliveryArea,
     setDeliveryArea,
+    addresses,
     selectedAddress,
     setSelectedAddressId,
     selectedShipping,
@@ -311,7 +312,7 @@ export default function OrderDetailPage() {
                 {t.selectAddressModalTitle}
               </h2>
               <div className="address-modal-list">
-                {DEFAULT_ADDRESSES.map((addr) => {
+                {addresses.map((addr) => {
                   const isCurrent = addr.id === selectedAddress.id;
                   return (
                     <button
