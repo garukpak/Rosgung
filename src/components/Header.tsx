@@ -428,7 +428,9 @@ export function Header() {
                 closeSearch();
                 setOpenMenu((prev) => (prev === 'user' ? null : 'user'));
               }}
-            />
+            >
+              <img src="/images/user-avatar.jpg" alt="Foto Profil Pengguna" className="avatar-img" />
+            </button>
             <div className="dropdown-menu user-menu" role="menu" aria-label="Menu Akun Pengguna">
               <Link
                 href="/order-history"

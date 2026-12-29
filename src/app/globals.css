@@ -1139,13 +1139,25 @@ img {
 .avatar-placeholder {
     width: 38px;
     height: 38px;
+    padding: 0;
     border: none;
     border-radius: 50%;
     background-color: #7E7E7E;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     cursor: pointer;
     flex-shrink: 0;
     transition: box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
 }
 
 .avatar-placeholder:hover,
