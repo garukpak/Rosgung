@@ -104,6 +104,10 @@ interface StoreContextValue {
   toastMessage: string;
   isToastVisible: boolean;
   showToast: (message: string) => void;
+
+  // Brand Loader Transition (e.g. Login -> Home)
+  loaderPhase: 'idle' | 'entering' | 'visible' | 'hiding';
+  triggerBrandLoader: (onMidpoint: () => void) => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -130,6 +134,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [toastMessage, setToastMessage] = useState('');
   const [isToastVisible, setIsToastVisible] = useState(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [loaderPhase, setLoaderPhase] = useState<'idle' | 'entering' | 'visible' | 'hiding'>('idle');
+  const loaderTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   // Hydrate persisted preferences from localStorage on client
   useEffect(() => {
@@ -574,6 +581,43 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }, 2600);
   }, []);
 
+  const triggerBrandLoader = useCallback((onMidpoint: () => void) => {
+    loaderTimersRef.current.forEach((id) => clearTimeout(id));
+    loaderTimersRef.current = [];
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      onMidpoint();
+      return;
+    }
+
+    document.body.classList.add('is-loading');
+    setLoaderPhase('entering');
+
+    const t1 = setTimeout(() => {
+      setLoaderPhase('visible');
+    }, 20);
+
+    const t2 = setTimeout(() => {
+      onMidpoint();
+    }, 420);
+
+    const t3 = setTimeout(() => {
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-ready');
+      setLoaderPhase('hiding');
+    }, 1050);
+
+    const t4 = setTimeout(() => {
+      setLoaderPhase('idle');
+    }, 1620);
+
+    loaderTimersRef.current = [t1, t2, t3, t4];
+  }, []);
+
   // Global ESC key closes open overlays
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -632,6 +676,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toastMessage,
       isToastVisible,
       showToast,
+      loaderPhase,
+      triggerBrandLoader,
     }),
     [
       lang,
@@ -676,6 +722,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toastMessage,
       isToastVisible,
       showToast,
+      loaderPhase,
+      triggerBrandLoader,
     ]
   );
 

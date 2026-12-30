@@ -1,14 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
-import { Preloader } from '@/components/Preloader';
-import { PageTransition } from '@/components/PageTransition';
-import { Header } from '@/components/Header';
-import { SearchPanel } from '@/components/SearchPanel';
-import { MobileDrawer } from '@/components/MobileDrawer';
-import { Footer } from '@/components/Footer';
-import { AddToCartModal } from '@/components/AddToCartModal';
-import { Toast } from '@/components/Toast';
+import { AppShell } from '@/components/AppShell';
 
 export const metadata: Metadata = {
   title: 'PT Rosgung Sukses Makmur - Sacramental Drink & Kebutuhan Liturgi',
@@ -33,18 +26,9 @@ export default function RootLayout({
       </head>
       <body>
         <StoreProvider>
-          <Preloader />
-          <PageTransition />
-          <Header />
-          <SearchPanel />
-          <MobileDrawer />
-          {children}
-          <Footer />
-          <AddToCartModal />
-          <Toast />
+          <AppShell>{children}</AppShell>
         </StoreProvider>
       </body>
     </html>
   );
 }
-

@@ -189,6 +189,22 @@ export interface TranslationDict {
   addrUpdatedToast: string;
   addrDeletedToast: string;
   addrPrimaryToast: string;
+  // Login Page
+  loginWelcome: string;
+  loginTagline: string;
+  loginCardTitle: string;
+  loginEmailLabel: string;
+  loginEmailPlaceholder: string;
+  loginPasswordLabel: string;
+  loginPasswordPlaceholder: string;
+  loginRememberMe: string;
+  loginForgotPassword: string;
+  loginSubmitBtn: string;
+  loginCreateAccountBtn: string;
+  loginErrEmpty: string;
+  loginErrEmail: string;
+  loginForgotToast: string;
+  loginCreateToast: string;
 }
 
 export const translations: Record<LangCode, TranslationDict> = {
@@ -380,6 +396,22 @@ export const translations: Record<LangCode, TranslationDict> = {
     addrUpdatedToast: 'Alamat berhasil diperbarui.',
     addrDeletedToast: 'Alamat berhasil dihapus.',
     addrPrimaryToast: 'Alamat utama pengiriman diperbarui.',
+    loginWelcome: 'Selamat Datang di',
+    loginTagline:
+      'Terpercaya sejak 2010 khusus mendistribusikan produk - produk perjamuan kudus.',
+    loginCardTitle: 'Log in ke dalam akun anda',
+    loginEmailLabel: 'Alamat Email',
+    loginEmailPlaceholder: 'Masukan alamat email anda',
+    loginPasswordLabel: 'Kata Sandi / Password',
+    loginPasswordPlaceholder: 'Masukan kata sandi',
+    loginRememberMe: 'Ingat saya',
+    loginForgotPassword: 'Lupa Password?',
+    loginSubmitBtn: 'Masuk',
+    loginCreateAccountBtn: 'Buat Akun',
+    loginErrEmpty: 'Mohon masukan alamat email dan kata sandi Anda.',
+    loginErrEmail: 'Format alamat email tidak valid.',
+    loginForgotToast: 'Tautan reset kata sandi akan dikirim ke email Anda.',
+    loginCreateToast: 'Halaman pendaftaran akun segera tersedia.',
   },
   en: {
     langDisplay: 'ENGLISH',
@@ -570,6 +602,22 @@ export const translations: Record<LangCode, TranslationDict> = {
     addrUpdatedToast: 'Address updated successfully.',
     addrDeletedToast: 'Address deleted successfully.',
     addrPrimaryToast: 'Primary shipping address updated.',
+    loginWelcome: 'Welcome to',
+    loginTagline:
+      'Trusted since 2010 specializing in distributing holy communion products.',
+    loginCardTitle: 'Log in to your account',
+    loginEmailLabel: 'Email Address',
+    loginEmailPlaceholder: 'Enter your email address',
+    loginPasswordLabel: 'Password',
+    loginPasswordPlaceholder: 'Enter your password',
+    loginRememberMe: 'Remember me',
+    loginForgotPassword: 'Forgot Password?',
+    loginSubmitBtn: 'Sign In',
+    loginCreateAccountBtn: 'Create Account',
+    loginErrEmpty: 'Please enter your email address and password.',
+    loginErrEmail: 'Please enter a valid email address.',
+    loginForgotToast: 'Password reset link will be sent to your email.',
+    loginCreateToast: 'Account registration page is coming soon.',
   },
 };
 

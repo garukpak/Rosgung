@@ -60,6 +60,7 @@ export function Header() {
     isDrawerOpen,
     openDrawer,
     showToast,
+    triggerBrandLoader,
   } = useStore();
 
   const [openMenu, setOpenMenu] = useState<'lang' | 'notif' | 'user' | null>(null);
@@ -95,9 +96,9 @@ export function Header() {
 
   function handleLogout() {
     setOpenMenu(null);
-    if (window.confirm(t.logoutConfirm)) {
-      showToast(lang === 'en' ? 'You have been logged out.' : 'Anda telah keluar dari akun.');
-    }
+    triggerBrandLoader(() => {
+      router.push('/login');
+    });
   }
 
   return (

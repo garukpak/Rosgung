@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useStore } from '@/context/StoreContext';
 import { BrandEmblem } from './BrandEmblem';
 
 export function Preloader() {
-  const [phase, setPhase] = useState<'visible' | 'hiding' | 'gone'>('visible');
+  const { loaderPhase } = useStore();
+  const [initialPhase, setInitialPhase] = useState<'visible' | 'hiding' | 'gone'>('visible');
 
   // Initial app entry preloader (runs once on first site visit)
   useEffect(() => {
@@ -16,11 +18,11 @@ export function Preloader() {
     const hideTimer = setTimeout(() => {
       document.body.classList.remove('is-loading');
       document.body.classList.add('is-ready');
-      setPhase('hiding');
+      setInitialPhase('hiding');
     }, minDuration);
 
     const removeTimer = setTimeout(() => {
-      setPhase('gone');
+      setInitialPhase('gone');
     }, minDuration + 550);
 
     return () => {
@@ -30,22 +32,36 @@ export function Preloader() {
     };
   }, []);
 
-  if (phase === 'gone') return null;
+  const isProgrammaticActive = loaderPhase !== 'idle';
+  const shouldRender = initialPhase !== 'gone' || isProgrammaticActive;
+
+  if (!shouldRender) return null;
+
+  const isHidden = isProgrammaticActive
+    ? loaderPhase === 'entering' || loaderPhase === 'hiding'
+    : initialPhase === 'hiding';
+
+  const isEntering = isProgrammaticActive && loaderPhase === 'entering';
 
   return (
     <div
-      className={`page-preloader${phase === 'hiding' ? ' is-hidden' : ''}`}
+      className={`page-preloader${isHidden ? ' is-hidden' : ''}${
+        isEntering ? ' is-entering-from-below' : ''
+      }`}
       role="status"
       aria-label="Memuat halaman"
-      aria-hidden={phase === 'hiding'}
+      aria-hidden={isHidden}
     >
       <div className="preloader-inner">
         <div className="preloader-emblem" aria-hidden="true">
-          <BrandEmblem size={72} />
+          <BrandEmblem size={48} />
         </div>
         <p className="preloader-brand">PT ROSGUNG SUKSES MAKMUR</p>
         <div className="preloader-line" aria-hidden="true">
-          <span className="preloader-line-fill" />
+          <span
+            key={isProgrammaticActive ? 'prog' : 'init'}
+            className="preloader-line-fill"
+          />
         </div>
       </div>
     </div>
