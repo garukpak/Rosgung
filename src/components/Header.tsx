@@ -233,7 +233,7 @@ export function Header() {
 
         <Link href="/" className="brand-logo" aria-label="Beranda PT Rosgung Sukses Makmur">
           <div className="logo-emblem">
-            <BrandEmblem size={46} gradientId="rosgungGoldHeader" />
+            <BrandEmblem size={52} />
           </div>
         </Link>
 

@@ -41,7 +41,7 @@ export function Preloader() {
     >
       <div className="preloader-inner">
         <div className="preloader-emblem" aria-hidden="true">
-          <BrandEmblem size={54} gradientId="rosgungGoldPre" />
+          <BrandEmblem size={72} />
         </div>
         <p className="preloader-brand">PT ROSGUNG SUKSES MAKMUR</p>
         <div className="preloader-line" aria-hidden="true">

@@ -8,8 +8,9 @@
 }
 
 :root {
-    --font-primary: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-secondary: 'Montserrat', 'Noto Sans', sans-serif;
+    --font-primary: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-secondary: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --gold: #D8B982;
     --gold-hover: #c9a76a;
     --maroon: #6E161B;
@@ -1093,11 +1094,18 @@ img {
 }
 
 .logo-emblem {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.brand-emblem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .nav-right {
@@ -2291,8 +2299,8 @@ img {
 
 .order-summary-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr);
+    align-items: stretch;
 }
 
 .order-summary-col {
@@ -2338,9 +2346,9 @@ img {
 
 .order-kv-colon-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 12px auto;
+    grid-template-columns: minmax(0, 1.35fr) 14px minmax(0, 1fr);
     align-items: baseline;
-    gap: 6px;
+    gap: 8px;
     font-size: 11.5px;
     color: #4A4A4A;
     margin-bottom: 7px;
@@ -4019,6 +4027,47 @@ img {
     cursor: pointer;
 }
 
+/* Font Noto Sans khusus untuk keterangan & paragraf panjang */
+.about-columns,
+.quote-text,
+.product-pack,
+.product-status,
+.pdp-field-label,
+.pdp-desc-text,
+.pdp-detail-list,
+.pdp-origin,
+.pdp-accordion-body,
+.cart-item-meta,
+.cart-protection-desc,
+.cart-empty-state,
+.order-muted-note,
+.shipping-address-copy,
+.shipping-featured-note,
+.shipping-option-eta-label,
+.shipping-option-eta-date,
+.address-option-street,
+.address-option-phone,
+.payment-method-balance,
+.checkout-terms,
+.payment-modal-desc,
+.order-success-subtitle,
+.order-success-email,
+.order-success-note,
+.history-item-sub,
+.history-detail-value,
+.history-total-label,
+.notif-item-desc,
+.notif-item-time,
+.notif-page-message,
+.notif-page-time,
+.account-card-subtitle,
+.password-hints,
+.form-alert,
+.address-manage-body,
+.cs-details p {
+    font-family: var(--font-body);
+}
+
 /* Toast Notification */
 .site-toast {
     position: fixed;
@@ -4232,13 +4281,13 @@ img {
     }
 
     .logo-emblem {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
-    .logo-emblem svg {
-        width: 38px;
-        height: 38px;
+    .logo-emblem img {
+        width: 44px;
+        height: 44px;
     }
 
     .nav-right {
@@ -4849,7 +4898,7 @@ img {
     .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px 16px;
-        padding: 0;
+        padding: 0 20px;
     }
 
     .footer-col:nth-child(3),
@@ -4870,7 +4919,8 @@ img {
         padding: 14px 16px 12px;
     }
 
-    .container {
+    .container,
+    .footer-grid {
         padding: 0 16px;
     }
 
@@ -4916,13 +4966,13 @@ img {
     }
 
     .logo-emblem {
-        width: 54px;
-        height: 54px;
+        width: 58px;
+        height: 58px;
     }
 
-    .logo-emblem svg {
-        width: 52px;
-        height: 52px;
+    .logo-emblem img {
+        width: 58px;
+        height: 58px;
     }
 
     .nav-right {
