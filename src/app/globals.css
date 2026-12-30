@@ -4041,80 +4041,103 @@ img {
 .login-page {
     min-height: 100dvh;
     width: 100%;
-    background-color: #EEDAC4;
-    background-image: url('/images/BG-Regist-Sample.png');
-    background-size: cover;
-    background-position: left bottom;
-    background-repeat: no-repeat;
+    background-color: #EDD7BF;
+    background-image: radial-gradient(
+        ellipse 68% 68% at 14% 12%,
+        #FFFEFC 0%,
+        #F5EAE0 32%,
+        #EDD7BF 68%
+    );
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 56px;
+    padding: clamp(20px, 3.5dvh, 44px) clamp(24px, 4vw, 56px);
 }
 
 .login-shell {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1320px;
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 480px);
-    gap: 44px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 460px);
+    gap: clamp(24px, 3.5vw, 52px);
+    align-items: center;
 }
 
 .login-hero {
-    padding-top: 8px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(18px, 3dvh, 36px);
 }
 
 .login-brand-row {
     display: flex;
     align-items: flex-start;
-    gap: 20px;
+    gap: clamp(14px, 1.6vw, 22px);
+    flex-shrink: 0;
 }
 
 .login-logo {
-    width: 84px;
-    height: 84px;
+    width: clamp(64px, 5.5vw, 84px);
+    height: clamp(64px, 5.5vw, 84px);
     flex-shrink: 0;
 }
 
 .login-welcome-copy {
-    padding-top: 10px;
+    padding-top: 6px;
     min-width: 0;
 }
 
 .login-welcome-title {
     font-family: var(--font-primary);
-    font-size: clamp(28px, 3vw, 42px);
+    font-size: clamp(26px, 2.8vw, 40px);
     font-weight: 700;
     color: #BE9C58;
     line-height: 1.15;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .login-company-name {
     font-family: var(--font-primary);
-    font-size: clamp(19px, 1.75vw, 25px);
+    font-size: clamp(17px, 1.65vw, 24px);
     font-weight: 700;
     color: #4E4335;
     line-height: 1.25;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .login-tagline {
     font-family: var(--font-body);
-    font-size: 14.5px;
+    font-size: clamp(12.5px, 1.05vw, 14.5px);
     color: #5C5042;
-    line-height: 1.6;
-    max-width: 390px;
+    line-height: 1.55;
+    max-width: 400px;
+}
+
+.login-products-showcase {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+.login-products-img {
+    width: 100%;
+    max-width: 720px;
+    max-height: clamp(210px, 48dvh, 500px);
+    height: auto;
+    object-fit: contain;
+    object-position: left bottom;
+    display: block;
 }
 
 .login-card {
     background-color: #FFFFFF;
     border-radius: 16px;
     box-shadow: 0 24px 60px rgba(78, 56, 32, 0.12);
-    padding: 46px 42px 30px;
-    min-height: 540px;
+    padding: clamp(28px, 4dvh, 46px) clamp(28px, 3vw, 42px) clamp(22px, 3dvh, 30px);
+    min-height: min(540px, calc(100dvh - 80px));
     display: flex;
     flex-direction: column;
 }
@@ -4478,17 +4501,20 @@ img {
 
     .login-page {
         padding: 32px 28px;
-        background-position: center bottom;
     }
 
     .login-shell {
         grid-template-columns: minmax(0, 1fr);
         max-width: 500px;
-        gap: 28px;
+        gap: 24px;
     }
 
     .login-hero {
-        padding-top: 0;
+        gap: 16px;
+    }
+
+    .login-products-showcase {
+        display: none;
     }
 
     .login-card {
@@ -5529,7 +5555,7 @@ img {
     /* Login Full HD+ */
     .login-shell {
         max-width: 1480px;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 540px);
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 520px);
         gap: 64px;
     }
 
@@ -5551,9 +5577,14 @@ img {
         max-width: 440px;
     }
 
+    .login-products-img {
+        max-width: 820px;
+        max-height: clamp(320px, 56dvh, 600px);
+    }
+
     .login-card {
         padding: 52px 48px 34px;
-        min-height: 600px;
+        min-height: min(600px, calc(100dvh - 96px));
     }
 
     .login-card-title {

@@ -52,7 +52,7 @@ export default function LoginPage() {
   return (
     <main className="login-page">
       <div className="login-shell">
-        {/* Kolom Kiri: Logo + Sambutan (Di atas komposisi produk BG-Regist-Sample.png) */}
+        {/* Kolom Kiri: Logo + Sambutan + Showcase Produk dalam satu aliran flex agar tidak pernah bertabrakan */}
         <section className="login-hero" aria-label="Sambutan PT Rosgung Sukses Makmur">
           <div className="login-brand-row">
             <div className="login-logo">
@@ -63,6 +63,14 @@ export default function LoginPage() {
               <p className="login-company-name">Rosgung Sukses Makmur</p>
               <p className="login-tagline">{t.loginTagline}</p>
             </div>
+          </div>
+
+          <div className="login-products-showcase" aria-hidden="true">
+            <img
+              src="/images/login-products.png"
+              alt="Produk Perjamuan Kudus PT Rosgung Sukses Makmur"
+              className="login-products-img"
+            />
           </div>
         </section>
 
